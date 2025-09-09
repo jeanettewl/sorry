@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jiji's Little Show</title>
+  <style>
+    :root{
+      --bg: #FFF7EF;
+      --card: #fff;
+      --primary: #7b4fdb;
+      --muted: #6b6b6b;
+      --accent: #ff9aa2;
+      --shadow: 0 8px 22px rgba(15,15,15,0.08);
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    html,body{height:100%;margin:0;background:var(--bg);color:#2b2b2b}
+    .wrap{
+      max-width:980px;margin:28px auto;padding:24px;
+      display:grid;gap:20px;
+    }
+
+    /* Header */
+    header.card{
+      background:linear-gradient(180deg,#fff 0%, #fff 60%);
+      border-radius:14px;padding:18px;box-shadow:var(--shadow);
+      display:flex;gap:16px;align-items:center;
+    }
+    .avatar {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;   /* jadi lingkaran */
+        object-fit: cover;    /* gambar pas */
+        border: 2px solid #f0e6f8;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+    .title h1{margin:0;font-size:20px;letter-spacing:0.2px}
+    .title p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+    /* Intro box */
+    .intro{
+      background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow);
+      display:flex;gap:12px;align-items:flex-start;
+    }
+    .intro .emoji{font-size:34px;line-height:1}
+    .intro .text{font-size:15px;color:#333}
+
+    /* Grid of images */
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .card-img{
+      background:var(--card);border-radius:12px;padding:12px;box-shadow:var(--shadow);
+      display:flex;flex-direction:column;align-items:center;gap:10px;
+    }
+    img.img{
+      width:100%;height:260px;object-fit:cover;border-radius:10px;border:1px solid #f2f2f2;
+      box-shadow: 0 6px 18px rgba(12,12,12,0.06);
+    }
+    .caption{
+      width:100%;text-align:center;font-weight:600;color:#333;font-size:15px;
+      padding:8px 6px;background:linear-gradient(90deg, rgba(255,250,250,0.6), rgba(255,255,255,0.6));
+      border-radius:8px;
+    }
+
+    /* Footer controls */
+    .controls{display:flex;gap:10px;justify-content:center;align-items:center}
+    .btn{
+      background:var(--primary);color:#fff;padding:10px 14px;border-radius:10px;border:0;font-weight:700;
+      cursor:pointer;box-shadow:0 6px 18px rgba(123,79,219,0.16);
+    }
+    .btn.ghost{background:transparent;color:var(--primary);border:2px solid rgba(123,79,219,0.12)}
+
+    /* Responsive */
+    @media (max-width:700px){
+      .grid{grid-template-columns:1fr}
+      img.img{height:220px}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- Header -->
+    <header class="card" role="banner">
+      <img class="avatar" src="jiji.png" alt="Avatar Jiji">
+      <div class="title">
+        <h1>Haii! Aku Jiji — MC acaranya 💫</h1>
+        <p>Jiji disini cuman sebagai pengantara aja loh yaaa~ gak ikut ikutan.</p>
+      </div>
+    </header>
+
+    <!-- Intro / Jiji says -->
+    <section class="intro" aria-label="intro-Jiji">
+      <div class="emoji">🎤</div>
+      <div class="text">
+        <strong>Jiji:</strong> "Jangan lupa tekan tombol 'Play' dulu, tunggu sampai lagunya abis, baru nanti tekan tombol 'Next' paling bawah 😽"
+      </div>
+    </section>
+
+     <!-- Controls: optional navigation -->
+    <div class="controls" style="margin-top:4px">
+      <button class="btn" id="prev">Prev</button>
+      <button class="btn ghost" id="play">Play</button>
+      <button class="btn" id="next">Next</button>
+    </div>
+    <!-- Image grid -->
+    <section class="grid" id="gallery">
+      <!-- Card 1 -->
+      <figure class="card-img" data-step="1">
+        <!-- Replace src with your own image paths -->
+        <img class="img" src="cat1 (12).jpg" alt="Gigi photo 1">
+        <figcaption class="caption" data-text="me right now">hey... look, im like this cat 🥺</figcaption>
+    </figure>
+
+      <!-- Card 2 -->
+      <figure class="card-img" data-step="2">
+        <img class="img" src="cat2 (1).jpg" alt="Gigi photo 2">
+        <figcaption class="caption" data-text="see… it cry… same like me now 😿">see… it cry… same like me now 😿</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="cat4 (9).jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">huuuuu</figcaption>
+      </figure>
+
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="cat5 (1).jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">huhuhuhuhuu</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="cat5 (3).jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">look at this</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="cat5 (2).jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">my tears now</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="cat5 (4).jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">fill around the world</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="cat5 (5).jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">drunkkk in tears~~</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="IMG-20250910-WA0022.jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">i'm passing out</figcaption>
+      </figure>
+
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="IMG-20250910-WA0026.jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">i'm sad now</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="IMG-20250910-WA0018.jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">hey..</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="IMG-20250909-WA0011.jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">i'm sorry....</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="IMG-20250910-WA0020.jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">pls forgive me....</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="sad (1).jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">pls forgive me....</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="sad (2).jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">pls forgive me....</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="sad (3).jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">pls forgive me....</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="sad (4).jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">pls forgive me....</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="sad (5).jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">pls forgive me....</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="sad (6).jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">pls forgive me....</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="sad (7).jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">pls forgive me....</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="sad (8).jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">pls forgive me....</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="sad (9).jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">pls forgive me....</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="IMG-20250910-WA0021.jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">pls forgive me....</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="cee0fe88eda9461d85f5a84731228261.jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">pls forgive me....</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="f592226728eb45f3ba587fe6693d05a6.jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">pls forgive me....</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="fdb2019a5fc04fb98ec0d6efa60ce619.jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">pls forgive me....</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="IMG-20250909-WA0012.jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">pls forgive me....</figcaption>
+      </figure>
+
+      <!-- Card 4 -->
+      <figure class="card-img" data-step="4">
+        <img class="img" src="IMG-20250909-WA0011.jpg" alt="Gigi photo 4">
+        <figcaption class="caption" data-text="pls forgive gigi… hug me back? 🤍">pls forgive me....</figcaption>
+      </figure>
+
+    </section>
+
+    <!-- Controls: optional navigation -->
+    <div class="controls" style="margin-top:4px">
+      <a href="home1.html"><button class="btn ghost" id="play">Next</button></a>
+
+    </div>
+
+  
+  </main>
+
+<audio id="bg-music" src="1.mp3"></audio> 
+<!-- ganti "music.mp3" dengan file musikmu -->
+
+<script>
+(function(){
+  const cards = Array.from(document.querySelectorAll('.card-img'));
+  let idx = 0;
+  let timer = null;
+  const playBtn = document.getElementById('play');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const bgMusic = document.getElementById('bg-music'); // audio element
+
+  // awal: semua hidden
+  cards.forEach(c => {
+    c.style.display = "none";
+    c.style.opacity = "0";
+    c.style.transition = "opacity 0.6s ease";
+  });
+
+  function show(i){
+    if(i < 0 || i >= cards.length) return;
+    cards[i].style.display = "flex";   // tampilkan
+    setTimeout(()=> cards[i].style.opacity = "1", 50); // fade-in
+  }
+
+  function hide(i){
+    if(i < 0 || i >= cards.length) return;
+    cards[i].style.opacity = "0";
+    setTimeout(()=> cards[i].style.display = "none", 600);
+  }
+
+  function next(){
+    if(idx < cards.length){
+      show(idx);
+      idx++;
+    } else {
+      stopAuto();
+    }
+  }
+
+  function prev(){
+    if(idx > 0){
+      hide(idx-1);
+      idx--;
+    }
+  }
+
+  function startAuto(){
+    if(timer) return;
+    idx = 0;
+    cards.forEach(c => {c.style.display="none"; c.style.opacity="0";}); // reset
+    timer = setInterval(next, 2000);
+    playBtn.textContent = 'Pause';
+    playBtn.classList.remove('ghost');
+    bgMusic.currentTime = 0;  // mulai dari awal
+    bgMusic.play();           // jalankan musik
+  }
+
+  function stopAuto(){
+    clearInterval(timer);
+    timer = null;
+    playBtn.textContent = 'Play';
+    playBtn.classList.add('ghost');
+    bgMusic.pause();          // berhenti musik
+  }
+
+  prevBtn.addEventListener('click', () => { prev(); stopAuto(); });
+  nextBtn.addEventListener('click', () => { next(); stopAuto(); });
+  playBtn.addEventListener('click', () => {
+    if(timer) stopAuto(); else startAuto();
+  });
+})();
+</script>
+
+</body>
+</html>

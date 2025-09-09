@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Capybara Birthday Surprise</title>
+    <link rel="stylesheet" href="styles1.css">
+</head>
+<body>
+
+
+    <div class="container">
+        <div class="left-box">
+            <h1>Halo, kenalin namaku Jiji 👋 </h1>
+            <img src="jiji.png" alt="">
+            <h2>Hari ini aku yang bakal ngomong mewakili <br>"seseorang" yang agak cupu ini</h2>
+            <a href="home.html"><button id="surprise-btn">Klik disini buat liat apa yang aku omongin</button></a>
+        </div>
+    </div>
+
+    <canvas id="confetti-canvas"></canvas>
+    <audio id="bg-music" loop>
+        <source src="hbd.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+
+        // Smooth Scroll Navbar
+        let capybaraIndex = 1; // Mulai dari capybara_1.png
+        let intervalId = null; // Untuk menyimpan ID setInterval
+
+        function spawnCapybara() {
+            let container = document.querySelector(".capybara-container");
+
+            let capybara = document.createElement("img");
+            capybara.src = `capybara__${capybaraIndex}.png`; // Gambar muncul sesuai urutan
+            capybara.classList.add("capybara");
+
+            container.appendChild(capybara);
+
+            // Update index untuk gambar berikutnya (1 → 2 → 3 → kembali ke 1)
+            capybaraIndex = capybaraIndex >= 3 ? 1 : capybaraIndex + 1;
+            capybara.style.width = "700px";  // Ubah sesuai kebutuhan
+            capybara.style.height = "auto";  // Supaya tetap proporsional
+
+
+            // Hapus gambar setelah animasi selesai
+            setTimeout(() => {
+                capybara.remove();
+            }, 5000);
+        }
+
+document.getElementById("surprise-btn").addEventListener("click", function () {
+    // Sembunyikan teks dan tombol
+    this.style.display = "none"; // Sembunyikan tombol
+    document.querySelector(".right-box p").style.display = "none"; // Sembunyikan paragraf
+
+    if (intervalId) {
+        clearInterval(intervalId);
+    }
+
+    intervalId = setInterval(spawnCapybara, 2000);
+
+    let music = document.getElementById("bg-music");
+    if (music.paused) {
+        music.play();
+    }
+
+    startConfetti();
+});
+
+
+function startConfetti() {
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+    for (let i = 0; i < 100; i++) {
+        particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 5 + 2,
+            d: Math.random() * Math.PI * 2,
+            color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+            speed: Math.random() * 2 + 1
+        });
+    }
+
+    function drawConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.fill();
+        });
+        updateConfetti();
+    }
+
+    function updateConfetti() {
+        particles.forEach(p => {
+            p.y += p.speed;
+            if (p.y > canvas.height) p.y = 0;
+        });
+        requestAnimationFrame(drawConfetti);
+    }
+    drawConfetti();
+}
+
+
+
+    </script>
+</body>
+</html>
